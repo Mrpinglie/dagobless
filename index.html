@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mrpinglie | Team Dagobless - Cybersécurité</title>
+<meta name="description" content="Site de mrpinglie et de la team Dagobless : cybersécurité, CTF, labs et apprentissage.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'self' mailto:">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#070b0a;--panel:#0d1513;--line:#1c3a2f;--txt:#c9ded4;--dim:#7d9a8c;--green:#2cff8a;--cyan:#38e1ff;--red:#ff4d5e;--mono:ui-monospace,"JetBrains Mono","Fira Code",Consolas,Menlo,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--mono);line-height:1.65;font-size:16px;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:50}
+canvas#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.22}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(7,11,10,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;max-width:1040px;margin:0 auto}
+.logo{color:var(--green);font-weight:700;letter-spacing:.5px}
+.logo span{color:var(--dim)}
+nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+nav ul a{color:var(--txt);font-size:.9rem}
+nav ul a:hover{color:var(--green);text-decoration:none}
+#menuBtn{display:none;background:none;border:1px solid var(--line);color:var(--green);font:inherit;padding:6px 10px;cursor:pointer}
+.hero{padding:72px 0 56px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 0 40px rgba(44,255,138,.07)}
+.term-bar{display:flex;gap:7px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--dim);font-size:.8rem}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot:nth-child(1){background:var(--red)}.dot:nth-child(2){background:#ffc857}.dot:nth-child(3){background:var(--green)}
+.term-body{padding:20px;min-height:230px;font-size:.95rem;white-space:pre-wrap;word-break:break-word}
+.p{color:var(--green)}.c{color:var(--cyan)}.d{color:var(--dim)}
+.cursor{display:inline-block;width:9px;height:1.1em;background:var(--green);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(2rem,7vw,4rem);line-height:1.1;margin:34px 0 14px;color:#fff;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--green);text-shadow:0 0 18px rgba(44,255,138,.5)}
+.lead{color:var(--dim);max-width:62ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:11px 20px;border:1px solid var(--green);color:var(--green);font:inherit;cursor:pointer;background:transparent;border-radius:3px}
+.btn:hover{background:var(--green);color:var(--bg);text-decoration:none}
+.btn.alt{border-color:var(--line);color:var(--txt)}
+section{padding:60px 0;border-top:1px solid var(--line)}
+h2{font-size:1.5rem;color:#fff;margin-bottom:8px}
+h2::before{content:"# ";color:var(--green)}
+.sub{color:var(--dim);margin-bottom:28px;max-width:65ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:4px}
+.card h3{color:var(--cyan);font-size:1.05rem;margin-bottom:8px}
+.card p{color:var(--dim);font-size:.92rem}
+.tag{display:inline-block;margin:10px 6px 0 0;padding:2px 8px;border:1px solid var(--line);color:var(--green);font-size:.75rem;border-radius:3px}
+.member .role{color:var(--green);font-size:.82rem;margin-bottom:8px}
+.avatar{width:54px;height:54px;border:1px solid var(--green);display:grid;place-items:center;color:var(--green);font-weight:700;margin-bottom:12px;border-radius:50%}
+.road{list-style:none;border-left:2px solid var(--line);padding-left:22px}
+.road li{position:relative;margin-bottom:22px}
+.road li::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;background:var(--bg);border:2px solid var(--green);border-radius:50%}
+.road b{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:30px}
+.stat{border:1px solid var(--line);padding:14px;text-align:center;background:var(--panel)}
+.stat strong{display:block;font-size:1.8rem;color:var(--green)}
+.stat span{color:var(--dim);font-size:.8rem}
+.cmd{background:#050908;border:1px solid var(--line);padding:12px 14px;overflow-x:auto;font-size:.85rem;margin-top:10px;color:var(--green);white-space:pre}
+.warn{border:1px dashed var(--red);color:#ffb3bb;padding:14px 18px;border-radius:4px;margin-top:22px;font-size:.9rem}
+form{display:grid;gap:14px;max-width:560px}
+label{color:var(--dim);font-size:.85rem}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--txt);font:inherit;padding:10px 12px;border-radius:3px;margin-top:4px}
+input:focus,textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 2px rgba(44,255,138,.2)}
+#msg{color:var(--green);min-height:1.4em}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--dim);font-size:.85rem;position:relative;z-index:1}
+.glitch{position:relative;display:inline-block}
+@media(max-width:720px){
+ #menuBtn{display:block}
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 20px;gap:12px}
+ nav ul.open{display:flex}
+ .hero{padding-top:44px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}canvas#rain{display:none}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<header>
+<nav aria-label="Navigation principale">
+ <a class="logo" href="#top">mrpinglie<span>@dagobless:~$</span></a>
+ <button id="menuBtn" aria-expanded="false" aria-controls="menu">menu</button>
+ <ul id="menu">
+  <li><a href="#about">à propos</a></li>
+  <li><a href="#team">team</a></li>
+  <li><a href="#skills">compétences</a></li>
+  <li><a href="#labs">labs</a></li>
+  <li><a href="#roadmap">roadmap</a></li>
+  <li><a href="#contact">contact</a></li>
+ </ul>
+</nav>
+</header>
+
+<main id="top" class="wrap">
+
+<div class="hero">
+ <div class="term" role="img" aria-label="Terminal simulé présentant mrpinglie">
+  <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>mrpinglie@parrot: ~</span></div>
+  <div class="term-body" id="typed"></div>
+ </div>
+ <h1>Apprendre à <em>attaquer</em><br>pour mieux <em>défendre</em>.</h1>
+ <p class="lead">Je suis mrpinglie, passionné de cybersécurité, et je fais partie de la team Dagobless. On apprend, on teste nos propres systèmes et on partage ce qu'on découvre.</p>
+ <div class="btns">
+  <a class="btn" href="#labs">Voir nos labs</a>
+  <a class="btn alt" href="#contact">Rejoindre la team</a>
+ </div>
+ <div class="stats">
+  <div class="stat"><strong data-n="12">0</strong><span>labs terminés</span></div>
+  <div class="stat"><strong data-n="8">0</strong><span>CTF joués</span></div>
+  <div class="stat"><strong data-n="5">0</strong><span>membres</span></div>
+  <div class="stat"><strong data-n="24">0</strong><span>outils maîtrisés</span></div>
+ </div>
+</div>
+
+<section id="about">
+ <h2>À propos</h2>
+ <p class="sub">mrpinglie, apprenti hacker éthique. Je travaille sous Parrot OS 7.2, une distribution pensée pour la sécurité offensive et la confidentialité.</p>
+ <div class="grid">
+  <div class="card"><h3>Ma mission</h3><p>Comprendre comment fonctionnent les attaques web, réseau et système pour savoir les bloquer.</p></div>
+  <div class="card"><h3>Mon éthique</h3><p>Je teste uniquement mes propres machines, mes labs et les plateformes autorisées. Jamais sans permission.</p></div>
+  <div class="card"><h3>Mon environnement</h3><p>Parrot OS 7.2, machines virtuelles isolées, réseau de test privé et notes versionnées sur GitHub.</p></div>
+ </div>
+</section>
+
+<section id="team">
+ <h2>Team Dagobless</h2>
+ <p class="sub">Une équipe qui apprend ensemble. Remplace les noms ci-dessous par ceux de tes vrais membres.</p>
+ <div class="grid">
+  <div class="card member"><div class="avatar">MP</div><h3>mrpinglie</h3><div class="role">Fondateur / Web security</div><p>Site, labs et organisation de la team.</p></div>
+  <div class="card member"><div class="avatar">M2</div><h3>membre_02</h3><div class="role">Réseau / Forensics</div><p>Analyse de trafic et investigation.</p></div>
+  <div class="card member"><div class="avatar">M3</div><h3>membre_03</h3><div class="role">Crypto / Reverse</div><p>Chiffrement et analyse de binaires.</p></div>
+  <div class="card member"><div class="avatar">M4</div><h3>membre_04</h3><div class="role">OSINT / Social</div><p>Recherche d'informations ouvertes.</p></div>
+ </div>
+</section>
+
+<section id="skills">
+ <h2>Compétences et outils</h2>
+ <p class="sub">Ce qu'on utilise pour apprendre, tous disponibles sur Parrot OS.</p>
+ <div class="grid">
+  <div class="card"><h3>Web</h3><p>Analyse des requêtes, XSS, injections, sessions.</p><span class="tag">Burp Suite</span><span class="tag">OWASP ZAP</span><span class="tag">ffuf</span></div>
+  <div class="card"><h3>Réseau</h3><p>Découverte de machines et services sur ton propre réseau.</p><span class="tag">Nmap</span><span class="tag">Wireshark</span><span class="tag">tcpdump</span></div>
+  <div class="card"><h3>Mots de passe</h3><p>Comprendre pourquoi un mot de passe faible tombe vite.</p><span class="tag">Hashcat</span><span class="tag">John</span><span class="tag">Hydra (labs)</span></div>
+  <div class="card"><h3>Exploitation</h3><p>Tester des failles connues sur machines de labo.</p><span class="tag">Metasploit</span><span class="tag">searchsploit</span></div>
+  <div class="card"><h3>Forensics</h3><p>Examiner fichiers, mémoire et traces.</p><span class="tag">Autopsy</span><span class="tag">Volatility</span><span class="tag">binwalk</span></div>
+  <div class="card"><h3>Défense</h3><p>Durcir, surveiller, corriger.</p><span class="tag">UFW</span><span class="tag">Lynis</span><span class="tag">Fail2ban</span></div>
+ </div>
+</section>
+
+<section id="labs">
+ <h2>Labs d'entraînement légaux</h2>
+ <p class="sub">Pour pratiquer sans risque, utilise ces environnements faits pour ça.</p>
+ <div class="grid">
+  <div class="card"><h3>OWASP Juice Shop</h3><p>Une boutique volontairement vulnérable, à lancer en local avec Docker.</p><div class="cmd">docker run -p 3000:3000 bkimminich/juice-shop</div></div>
+  <div class="card"><h3>DVWA</h3><p>Application web vulnérable pour s'exercer niveau par niveau.</p><div class="cmd">docker run -p 8080:80 vulnerables/web-dvwa</div></div>
+  <div class="card"><h3>TryHackMe</h3><p>Parcours guidés pour débutants, directement dans le navigateur.</p><a href="https://tryhackme.com" rel="noopener noreferrer" target="_blank">tryhackme.com</a></div>
+  <div class="card"><h3>Hack The Box</h3><p>Machines et challenges, du niveau facile à expert.</p><a href="https://www.hackthebox.com" rel="noopener noreferrer" target="_blank">hackthebox.com</a></div>
+ </div>
+ <div class="warn"><b>Règle de la team :</b> aucun scan ni attaque sur un système qui ne t'appartient pas ou sans autorisation écrite. C'est illégal et ça va contre notre éthique.</div>
+</section>
+
+<section id="roadmap">
+ <h2>Roadmap d'apprentissage</h2>
+ <p class="sub">Le chemin qu'on suit, dans l'ordre.</p>
+ <ol class="road">
+  <li><b>Bases Linux et réseau</b><br><span class="d">Terminal, permissions, TCP/IP, DNS, HTTP.</span></li>
+  <li><b>Programmation</b><br><span class="d">Python et Bash pour automatiser, JavaScript pour comprendre le web.</span></li>
+  <li><b>Sécurité web</b><br><span class="d">OWASP Top 10 avec Juice Shop et DVWA.</span></li>
+  <li><b>Outils offensifs</b><br><span class="d">Nmap, Burp, Metasploit sur machines de labo.</span></li>
+  <li><b>CTF et certifications</b><br><span class="d">Participer aux CTF, puis viser Security+ ou eJPT.</span></li>
+  <li><b>Défense</b><br><span class="d">Durcissement, logs, détection, réponse à incident.</span></li>
+ </ol>
+</section>
+
+<section id="contact">
+ <h2>Contact</h2>
+ <p class="sub">Tu veux rejoindre Dagobless ou poser une question ? Écris-nous.</p>
+ <form id="cf" novalidate>
+  <div><label for="n">Pseudo</label><input id="n" name="n" maxlength="40" required autocomplete="off"></div>
+  <div><label for="e">Email</label><input id="e" name="e" type="email" maxlength="80" required></div>
+  <div><label for="m">Message</label><textarea id="m" name="m" rows="5" maxlength="800" required></textarea></div>
+  <button class="btn" type="submit">Envoyer</button>
+  <p id="msg" role="status"></p>
+ </form>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">© <span id="y"></span> mrpinglie · Team Dagobless · Usage éthique uniquement</div>
+</footer>
+
+<script>
+// Menu mobile
+var mb=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+mb.addEventListener('click',function(){var o=menu.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');mb.setAttribute('aria-expanded',false)}});
+document.getElementById('y').textContent=new Date().getFullYear();
+
+// Terminal qui s'écrit
+var lines=[
+ ['p','mrpinglie@parrot:~$ ','c','whoami'],
+ ['d','mrpinglie | team Dagobless | hacker éthique',null,''],
+ ['p','mrpinglie@parrot:~$ ','c','cat mission.txt'],
+ ['d','Apprendre, tester, protéger. Toujours en légal.',null,''],
+ ['p','mrpinglie@parrot:~$ ','c','status']
+];
+var el=document.getElementById('typed'),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(done){
+ var h='';done.forEach(function(l){h+='<span class="'+l[0]+'">'+esc(l[1])+'</span>'+(l[2]?'<span class="'+l[2]+'">'+esc(l[3])+'</span>':'')+'\n'});return h}
+function run(){
+ var done=[],i=0;
+ if(reduce){el.innerHTML=render(lines)+'<span class="p">[OK]</span> prêt à apprendre <span class="cursor"></span>';return}
+ (function next(){
+  if(i>=lines.length){el.innerHTML=render(done)+'<span class="p">[OK]</span> prêt à apprendre <span class="cursor"></span>';return}
+  var l=lines[i],txt=l[3],j=0;
+  (function type(){
+   var partial=l.slice();partial[3]=txt.slice(0,j);
+   el.innerHTML=render(done.concat([partial]))+'<span class="cursor"></span>';
+   if(j<txt.length){j++;setTimeout(type,45)}else{done.push(l);i++;setTimeout(next,l[2]?350:120)}
+  })();
+ })();
+}
+run();
+
+// Compteurs
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(!x.isIntersecting)return;
+ var s=x.target,t=+s.dataset.n,c=0;io.unobserve(s);
+ var iv=setInterval(function(){c++;s.textContent=c;if(c>=t)clearInterval(iv)},reduce?1:60)})});
+document.querySelectorAll('[data-n]').forEach(function(s){io.observe(s)});
+
+// Pluie de caractères
+(function(){
+ if(reduce)return;
+ var cv=document.getElementById('rain'),cx=cv.getContext('2d'),cols,drops,fs=16,ch='01ABCDEF<>/{}#$%'.split('');
+ function size(){cv.width=innerWidth;cv.height=innerHeight;cols=Math.floor(cv.width/fs);drops=new Array(cols).fill(0).map(function(){return Math.random()*-50})}
+ size();addEventListener('resize',size);
+ setInterval(function(){
+  cx.fillStyle='rgba(7,11,10,.12)';cx.fillRect(0,0,cv.width,cv.height);
+  cx.fillStyle='#2cff8a';cx.font=fs+'px monospace';
+  for(var i=0;i<cols;i++){
+   cx.fillText(ch[Math.floor(Math.random()*ch.length)],i*fs,drops[i]*fs);
+   if(drops[i]*fs>cv.height&&Math.random()>.975)drops[i]=0;drops[i]++}
+ },60);
+})();
+
+// Formulaire : ouvre le client mail (aucun serveur requis)
+document.getElementById('cf').addEventListener('submit',function(ev){
+ ev.preventDefault();
+ var n=this.n.value.trim(),e=this.e.value.trim(),m=this.m.value.trim(),out=document.getElementById('msg');
+ if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)||!m){out.style.color='#ff4d5e';out.textContent='Remplis tous les champs avec un email valide.';return}
+ var to='TON_EMAIL@exemple.com'; // <-- remplace par ton vrai email
+ location.href='mailto:'+to+'?subject='+encodeURIComponent('Dagobless - message de '+n)+'&body='+encodeURIComponent(m+'\n\nRéponse à : '+e);
+ out.style.color='#2cff8a';out.textContent='Ton application mail va s\'ouvrir.';
+});
+</script>
+</body>
+</html>
